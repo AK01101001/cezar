@@ -30,14 +30,24 @@ public class MainActivity extends AppCompatActivity {
         String textEncoded = "";
         int charId = 0;
         for (int i = 0; i < textToEncode.length(); i++) {
-            charId = ((int)textToEncode.charAt(i)+offset)-96;
-            if (charId+offset<0)
+            if (textToEncode.charAt(i)==' ')
             {
-                textEncoded += (char)(123+(offset%25)+charId);
+                textEncoded += textToEncode.charAt(i);
+                continue;
+            }
+            charId = ((int)textToEncode.charAt(i))-96;
+            offset = offset%25;
+            if (charId+offset<=0)
+            {
+                textEncoded += (char)(122+offset+charId);
+            }
+            else if (charId+offset>=25)
+            {
+                textEncoded += (char) (95+ charId + offset-25);
             }
             else
             {
-                textEncoded += (char) ((int) textToEncode.charAt(i) + (offset%25));
+                textEncoded += (char) ((int) textToEncode.charAt(i) + offset);
             }
         }
         return textEncoded;

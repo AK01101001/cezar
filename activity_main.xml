@@ -5,8 +5,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:background="@color/CadetBlue"
     tools:context=".MainActivity">
-
 
 
     <EditText
@@ -14,26 +14,36 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ems="10"
+        android:hint="key"
         android:inputType="numberSigned"
-        android:hint="key" />
+        android:textColor="@color/AntiqueWhite"
+        android:textColorHint="@color/AntiqueWhite" />
 
     <EditText
         android:id="@+id/textToEncode"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:ems="10"
+        android:hint="text"
         android:inputType="text"
-        android:hint="text" />
+        android:textColor="@color/AntiqueWhite"
+        android:textColorHint="@color/AntiqueWhite" />
 
     <Button
         android:id="@+id/button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Button" />
+        android:backgroundTint="@color/LightBlue"
+        android:text="Zaszyfrój" />
+
     <TextView
         android:id="@+id/output"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="" />
+        android:shadowColor="@color/AntiqueWhite"
+        android:shadowDx="2"
+        android:shadowDy="2"
+        android:text=""
+        android:textColor="@color/AliceBlue" />
 
 </LinearLayout>
