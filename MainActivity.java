@@ -27,29 +27,29 @@ public class MainActivity extends AppCompatActivity {
 
     String encode(String textToEncode, int offset)
     {
-        String textEncoded = "";
+        StringBuilder textEncoded = new StringBuilder();
         int charId = 0;
         for (int i = 0; i < textToEncode.length(); i++) {
             if (textToEncode.charAt(i)==' ')
             {
-                textEncoded += textToEncode.charAt(i);
+                textEncoded.append(textToEncode.charAt(i));
                 continue;
             }
             charId = ((int)textToEncode.charAt(i))-96;
             offset = offset%25;
             if (charId+offset<=0)
             {
-                textEncoded += (char)(122+offset+charId);
+                textEncoded.append((char) (122 + offset + charId));
             }
             else if (charId+offset>=25)
             {
-                textEncoded += (char) (95+ charId + offset-25);
+                textEncoded.append((char) (95 + charId + offset - 25));
             }
             else
             {
-                textEncoded += (char) ((int) textToEncode.charAt(i) + offset);
+                textEncoded.append((char) ((int) textToEncode.charAt(i) + offset));
             }
         }
-        return textEncoded;
+        return textEncoded.toString();
     }
 }
